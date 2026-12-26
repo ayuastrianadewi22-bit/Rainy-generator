@@ -1,0 +1,1079 @@
+<!DOCTYPE html>
+<html lang="id" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RAINY VILLAGE GENERATOR AI | TRIANAVLOG</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        forest: {
+                            950: '#050b08',
+                            900: '#0a1510',
+                            850: '#0f1f18',
+                            800: '#142a20',
+                            700: '#1c3d2e',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #050b08;
+            background-image: 
+                radial-gradient(circle at 15% 15%, rgba(16, 185, 129, 0.08) 0%, transparent 40%),
+                radial-gradient(circle at 85% 80%, rgba(5, 150, 105, 0.06) 0%, transparent 40%);
+            min-height: 100vh;
+            color: #ecfdf5;
+        }
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: #0a1510; }
+        ::-webkit-scrollbar-thumb { background: #1c3d2e; border-radius: 999px; }
+        ::-webkit-scrollbar-thumb:hover { background: #10b981; }
+        /* Select styling */
+        select {
+            background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%2310b981' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M6 8l4 4 4-4'/%3e%3c/svg%3e");
+            background-position: right 0.75rem center;
+            background-repeat: no-repeat;
+            background-size: 1.25em 1.25em;
+            appearance: none;
+        }
+    </style>
+</head>
+<body class="font-sans antialiased selection:bg-emerald-500 selection:text-forest-950">
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed bottom-6 right-6 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="bg-emerald-500 text-forest-950 font-semibold px-5 py-3 rounded-xl shadow-2xl shadow-emerald-500/20 flex items-center gap-2.5 text-sm">
+            <i class="fa-solid fa-circle-check text-lg"></i>
+            <span id="toast-msg">Berhasil disalin ke clipboard!</span>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header class="sticky top-0 z-40 border-b border-emerald-500/15 bg-forest-950/85 backdrop-blur-xl">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col sm:flex-row items-center justify-between gap-3">
+            <div class="flex items-center gap-3.5 text-center sm:text-left">
+                <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-emerald-400 to-emerald-700 flex items-center justify-center shadow-lg shadow-emerald-500/20 shrink-0">
+                    <i class="fa-solid fa-cloud-showers-heavy text-forest-950 text-xl"></i>
+                </div>
+                <div>
+                    <h1 class="text-lg sm:text-xl font-extrabold tracking-tight text-white flex items-center justify-center sm:justify-start gap-2">
+                        RAINY VILLAGE <span class="text-emerald-400">GENERATOR AI</span>
+                    </h1>
+                    <p class="text-xs text-emerald-200/70">Ultra Realistic Rainy Countryside Video & Image Prompt Creator</p>
+                </div>
+            </div>
+            <div class="flex items-center gap-3">
+                <span class="px-3.5 py-1.5 rounded-full bg-forest-850 border border-emerald-500/30 text-emerald-400 text-xs font-bold tracking-widest uppercase shadow-inner">
+                    <i class="fa-solid fa-clapperboard mr-1.5"></i> TRIANAVLOG
+                </span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
+
+        <!-- Intro Banner -->
+        <section class="rounded-3xl bg-gradient-to-r from-forest-850 to-forest-900 border border-emerald-500/20 p-5 sm:p-6 flex flex-col md:flex-row items-start md:items-center justify-between gap-4 shadow-xl">
+            <div class="space-y-1">
+                <div class="inline-flex items-center gap-2 text-xs font-semibold text-emerald-400 uppercase tracking-wider">
+                    <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                    AI Video Production Studio
+                </div>
+                <p class="text-sm text-emerald-100/80 max-w-2xl">
+                    Pilih kondisi cuaca, lokasi pedesaan, hewan, aktivitas, rasio, dan suara ASMR di bawah ini. Seluruh hasil prompt, judul SEO, deskripsi, dan hashtag dibuat otomatis dalam <strong>Bahasa Inggris</strong> (plus hook Jerman) untuk audiens global.
+                </p>
+            </div>
+            <div class="flex flex-wrap gap-2 text-xs text-emerald-300/80">
+                <span class="px-2.5 py-1 rounded-lg bg-forest-950/60 border border-emerald-500/15">No API Key</span>
+                <span class="px-2.5 py-1 rounded-lg bg-forest-950/60 border border-emerald-500/15">Global SEO</span>
+                <span class="px-2.5 py-1 rounded-lg bg-forest-950/60 border border-emerald-500/15">1-Click Copy</span>
+            </div>
+        </section>
+
+        <!-- Input Generator Panel -->
+        <section class="rounded-3xl bg-forest-900/90 border border-emerald-500/20 p-5 sm:p-7 shadow-2xl space-y-6">
+            <div class="flex items-center gap-2.5 border-b border-emerald-500/15 pb-4">
+                <i class="fa-solid fa-sliders text-emerald-400 text-lg"></i>
+                <h2 class="text-base sm:text-lg font-bold text-white">Konfigurasi Generator</h2>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                <!-- A. Weather -->
+                <div class="space-y-1.5">
+                    <label for="weather" class="text-xs font-semibold text-emerald-300 flex items-center gap-2">
+                        <i class="fa-solid fa-cloud-rain"></i> A. Kondisi Cuaca
+                    </label>
+                    <select id="weather" class="w-full rounded-xl bg-forest-950 border border-emerald-500/25 px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-emerald-400 focus:ring-2 focus:ring-emerald-500/20 transition">
+                        <option value="Light Rain">Light Rain</option>
+                        <option value="Moderate Rain">Moderate Rain</option>
+                        <option value="Heavy Rain">Heavy Rain</option>
+                        <option value="Extremely Heavy Rain" selected>Extremely Heavy Rain</option>
+                        <option value="Tropical Monsoon Rain">Tropical Monsoon Rain</option>
+                        <option value="Heavy Rain with Thunder">Heavy Rain with Thunder</option>
+                        <option value="Heavy Rain with Dense Fog">Heavy Rain with Dense Fog</option>
+                    </select>
+                </div>
+
+                <!-- B. Location -->
+                <div class="space-y-1.5">
+                    <label for="location" class="text-xs font-semibold text-emerald-300 flex items-center gap-2">
+                        <i class="fa-solid fa-tree"></i> B. Lokasi Pedesaan
+                    </label>
+                    <select id="location" class="w-full rounded-xl bg-forest-950 border border-emerald-500/25 px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-emerald-400 focus:ring-2 focus:ring-emerald-500/20 transition">
+                        <option value="Traditional Indonesian Village" selected>Traditional Indonesian Village</option>
+                        <option value="Rural Countryside">Rural Countryside</option>
+                        <option value="Green Rice Fields">Green Rice Fields</option>
+                        <option value="Tropical Plantation">Tropical Plantation</option>
+                        <option value="Coffee Plantation">Coffee Plantation</option>
+                        <option value="Banana Plantation">Banana Plantation</option>
+                        <option value="Coconut Plantation">Coconut Plantation</option>
+                        <option value="Vegetable Garden">Vegetable Garden</option>
+                        <option value="Mountain Village">Mountain Village</option>
+                        <option value="Forest Farm">Forest Farm</option>
+                        <option value="Riverside Village">Riverside Village</option>
+                    </select>
+                </div>
+
+                <!-- C. Animals -->
+                <div class="space-y-1.5">
+                    <label for="animals" class="text-xs font-semibold text-emerald-300 flex items-center gap-2">
+                        <i class="fa-solid fa-paw"></i> C. Hewan
+                    </label>
+                    <select id="animals" class="w-full rounded-xl bg-forest-950 border border-emerald-500/25 px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-emerald-400 focus:ring-2 focus:ring-emerald-500/20 transition">
+                        <option value="Chickens">Chickens</option>
+                        <option value="Ducks">Ducks</option>
+                        <option value="Roosters">Roosters</option>
+                        <option value="Cows">Cows</option>
+                        <option value="Goats">Goats</option>
+                        <option value="Birds">Birds</option>
+                        <option value="Cats">Cats</option>
+                        <option value="Dogs">Dogs</option>
+                        <option value="Mixed Farm Animals" selected>Mixed Farm Animals</option>
+                    </select>
+                </div>
+
+                <!-- D. Scene Activities -->
+                <div class="space-y-1.5">
+                    <label for="activity" class="text-xs font-semibold text-emerald-300 flex items-center gap-2">
+                        <i class="fa-solid fa-person-walking"></i> D. Aktivitas Adegan
+                    </label>
+                    <select id="activity" class="w-full rounded-xl bg-forest-950 border border-emerald-500/25 px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-emerald-400 focus:ring-2 focus:ring-emerald-500/20 transition">
+                        <option value="Chickens walking in the rain.">Chickens walking in the rain.</option>
+                        <option value="Ducks swimming in rainwater puddles." selected>Ducks swimming in rainwater puddles.</option>
+                        <option value="Ducks walking through muddy farm paths.">Ducks walking through muddy farm paths.</option>
+                        <option value="Chickens hiding under wooden houses.">Chickens hiding under wooden houses.</option>
+                        <option value="Rain falling on green plantation leaves.">Rain falling on green plantation leaves.</option>
+                        <option value="Water flowing through small irrigation channels.">Water flowing through small irrigation channels.</option>
+                        <option value="Heavy rain hitting a traditional village roof.">Heavy rain hitting a traditional village roof.</option>
+                        <option value="Farmers observing their plantation from a wooden shelter.">Farmers observing their plantation from a wooden shelter.</option>
+                    </select>
+                </div>
+
+                <!-- E. Video Ratio -->
+                <div class="space-y-1.5">
+                    <label for="ratio" class="text-xs font-semibold text-emerald-300 flex items-center gap-2">
+                        <i class="fa-solid fa-crop"></i> E. Rasio Video
+                    </label>
+                    <select id="ratio" class="w-full rounded-xl bg-forest-950 border border-emerald-500/25 px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-emerald-400 focus:ring-2 focus:ring-emerald-500/20 transition">
+                        <option value="9:16 Vertical (TikTok, Facebook Reels, YouTube Shorts)" selected>9:16 Vertical (TikTok / Reels / Shorts)</option>
+                        <option value="16:9 Landscape (YouTube)">16:9 Landscape (YouTube)</option>
+                        <option value="1:1 Square (Instagram)">1:1 Square (Instagram)</option>
+                    </select>
+                </div>
+
+                <!-- F. Video Quality -->
+                <div class="space-y-1.5">
+                    <label for="quality" class="text-xs font-semibold text-emerald-300 flex items-center gap-2">
+                        <i class="fa-solid fa-gem"></i> F. Kualitas Video
+                    </label>
+                    <select id="quality" class="w-full rounded-xl bg-forest-950 border border-emerald-500/25 px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-emerald-400 focus:ring-2 focus:ring-emerald-500/20 transition">
+                        <option value="Full HD 1080p">Full HD 1080p</option>
+                        <option value="4K Ultra HD" selected>4K Ultra HD</option>
+                        <option value="8K Cinematic">8K Cinematic</option>
+                    </select>
+                </div>
+
+                <!-- G. Video Duration -->
+                <div class="space-y-1.5">
+                    <label for="duration" class="text-xs font-semibold text-emerald-300 flex items-center gap-2">
+                        <i class="fa-solid fa-clock"></i> G. Durasi Video
+                    </label>
+                    <select id="duration" class="w-full rounded-xl bg-forest-950 border border-emerald-500/25 px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-emerald-400 focus:ring-2 focus:ring-emerald-500/20 transition">
+                        <option value="10 seconds">10 seconds</option>
+                        <option value="15 seconds">15 seconds</option>
+                        <option value="30 seconds" selected>30 seconds</option>
+                        <option value="60 seconds">60 seconds</option>
+                        <option value="5 minutes">5 minutes</option>
+                        <option value="10 minutes">10 minutes</option>
+                        <option value="30 minutes">30 minutes</option>
+                    </select>
+                </div>
+
+                <!-- H. Camera -->
+                <div class="space-y-1.5">
+                    <label for="camera" class="text-xs font-semibold text-emerald-300 flex items-center gap-2">
+                        <i class="fa-solid fa-video"></i> H. Gaya Kamera
+                    </label>
+                    <select id="camera" class="w-full rounded-xl bg-forest-950 border border-emerald-500/25 px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-emerald-400 focus:ring-2 focus:ring-emerald-500/20 transition">
+                        <option value="Cinematic Wide Shot" selected>Cinematic Wide Shot</option>
+                        <option value="Drone Aerial View">Drone Aerial View</option>
+                        <option value="Macro Rain Drops">Macro Rain Drops</option>
+                        <option value="Slow Motion">Slow Motion</option>
+                        <option value="Ground Level Tracking">Ground Level Tracking</option>
+                        <option value="Static Camera">Static Camera</option>
+                        <option value="Close-up Animal Shots">Close-up Animal Shots</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- ASMR Sound Checkboxes -->
+            <div class="pt-3 border-t border-emerald-500/15">
+                <p class="text-xs font-semibold text-emerald-300 mb-3 flex items-center gap-2">
+                    <i class="fa-solid fa-volume-high"></i> Pilihan Suara Alami ASMR
+                </p>
+                <div id="asmr-options" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2.5">
+                    <label class="flex items-center gap-2.5 p-2.5 rounded-xl bg-forest-950/70 border border-emerald-500/15 hover:border-emerald-500/40 cursor-pointer transition text-xs text-emerald-100">
+                        <input type="checkbox" value="Heavy rainfall" checked class="accent-emerald-500 w-4 h-4 rounded">
+                        <span>Heavy rainfall</span>
+                    </label>
+                    <label class="flex items-center gap-2.5 p-2.5 rounded-xl bg-forest-950/70 border border-emerald-500/15 hover:border-emerald-500/40 cursor-pointer transition text-xs text-emerald-100">
+                        <input type="checkbox" value="Rain hitting tin roofs" checked class="accent-emerald-500 w-4 h-4 rounded">
+                        <span>Rain hitting tin roofs</span>
+                    </label>
+                    <label class="flex items-center gap-2.5 p-2.5 rounded-xl bg-forest-950/70 border border-emerald-500/15 hover:border-emerald-500/40 cursor-pointer transition text-xs text-emerald-100">
+                        <input type="checkbox" value="Water dripping from leaves" checked class="accent-emerald-500 w-4 h-4 rounded">
+                        <span>Water dripping from leaves</span>
+                    </label>
+                    <label class="flex items-center gap-2.5 p-2.5 rounded-xl bg-forest-950/70 border border-emerald-500/15 hover:border-emerald-500/40 cursor-pointer transition text-xs text-emerald-100">
+                        <input type="checkbox" value="Ducks quacking" checked class="accent-emerald-500 w-4 h-4 rounded">
+                        <span>Ducks quacking</span>
+                    </label>
+                    <label class="flex items-center gap-2.5 p-2.5 rounded-xl bg-forest-950/70 border border-emerald-500/15 hover:border-emerald-500/40 cursor-pointer transition text-xs text-emerald-100">
+                        <input type="checkbox" value="Chickens clucking" class="accent-emerald-500 w-4 h-4 rounded">
+                        <span>Chickens clucking</span>
+                    </label>
+                    <label class="flex items-center gap-2.5 p-2.5 rounded-xl bg-forest-950/70 border border-emerald-500/15 hover:border-emerald-500/40 cursor-pointer transition text-xs text-emerald-100">
+                        <input type="checkbox" value="Rooster crowing" class="accent-emerald-500 w-4 h-4 rounded">
+                        <span>Rooster crowing</span>
+                    </label>
+                    <label class="flex items-center gap-2.5 p-2.5 rounded-xl bg-forest-950/70 border border-emerald-500/15 hover:border-emerald-500/40 cursor-pointer transition text-xs text-emerald-100">
+                        <input type="checkbox" value="Flowing irrigation water" checked class="accent-emerald-500 w-4 h-4 rounded">
+                        <span>Flowing irrigation water</span>
+                    </label>
+                    <label class="flex items-center gap-2.5 p-2.5 rounded-xl bg-forest-950/70 border border-emerald-500/15 hover:border-emerald-500/40 cursor-pointer transition text-xs text-emerald-100">
+                        <input type="checkbox" value="Wind blowing through trees" class="accent-emerald-500 w-4 h-4 rounded">
+                        <span>Wind blowing through trees</span>
+                    </label>
+                    <label class="flex items-center gap-2.5 p-2.5 rounded-xl bg-forest-950/70 border border-emerald-500/15 hover:border-emerald-500/40 cursor-pointer transition text-xs text-emerald-100">
+                        <input type="checkbox" value="Distant thunder" class="accent-emerald-500 w-4 h-4 rounded">
+                        <span>Distant thunder</span>
+                    </label>
+                </div>
+            </div>
+
+            <!-- REALISTIC MOTION & CONSISTENCY LOCK Toggle -->
+            <div class="pt-4 border-t border-emerald-500/15">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 rounded-2xl bg-gradient-to-r from-emerald-950/80 to-forest-950 border border-emerald-500/35 shadow-inner">
+                    <div class="space-y-1">
+                        <div class="flex items-center gap-2">
+                            <i class="fa-solid fa-lock text-emerald-400"></i>
+                            <span class="text-xs sm:text-sm font-bold text-white tracking-wide">REALISTIC MOTION &amp; CONSISTENCY LOCK</span>
+                            <span class="px-2 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 text-[10px] font-bold uppercase">PRO</span>
+                        </div>
+                        <p class="text-[11px] sm:text-xs text-emerald-200/70">
+                            Mengunci identitas rumah tradisional Indonesia, kebun (tomat, cabai, kangkung, wortel, pisang, pepaya), fisika hujan tropis, pergerakan ayam/bebek realistis, kamera dokumenter, &amp; konsistensi antar-frame.
+                        </p>
+                    </div>
+                    <label class="inline-flex items-center cursor-pointer shrink-0">
+                        <input type="checkbox" id="consistency-lock" checked class="sr-only peer">
+                        <div class="relative w-12 h-6 bg-forest-800 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-emerald-500"></div>
+                        <span class="ml-2.5 text-xs font-bold text-emerald-300">AKTIF</span>
+                    </label>
+                </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="pt-4 border-t border-emerald-500/15 flex flex-wrap gap-3">
+                <button onclick="generateAll()" class="flex-1 sm:flex-none px-6 py-3 rounded-xl bg-gradient-to-r from-emerald-500 to-emerald-600 hover:from-emerald-400 hover:to-emerald-500 text-forest-950 font-bold text-sm shadow-lg shadow-emerald-500/25 transition transform active:scale-95 flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-wand-magic-sparkles"></i> GENERATE ALL
+                </button>
+                <button onclick="generateImage()" class="px-4 py-3 rounded-xl bg-forest-850 hover:bg-forest-800 border border-emerald-500/30 text-emerald-200 font-semibold text-xs sm:text-sm transition active:scale-95 flex items-center gap-2">
+                    <i class="fa-solid fa-image text-emerald-400"></i> GENERATE IMAGE
+                </button>
+                <button onclick="generateVideo()" class="px-4 py-3 rounded-xl bg-forest-850 hover:bg-forest-800 border border-emerald-500/30 text-emerald-200 font-semibold text-xs sm:text-sm transition active:scale-95 flex items-center gap-2">
+                    <i class="fa-solid fa-film text-emerald-400"></i> GENERATE VIDEO
+                </button>
+                <button onclick="generateStoryboard()" class="px-4 py-3 rounded-xl bg-forest-850 hover:bg-forest-800 border border-emerald-500/30 text-emerald-200 font-semibold text-xs sm:text-sm transition active:scale-95 flex items-center gap-2">
+                    <i class="fa-solid fa-table-columns text-emerald-400"></i> GENERATE STORYBOARD
+                </button>
+                <button onclick="generateSEO()" class="px-4 py-3 rounded-xl bg-forest-850 hover:bg-forest-800 border border-emerald-500/30 text-emerald-200 font-semibold text-xs sm:text-sm transition active:scale-95 flex items-center gap-2">
+                    <i class="fa-solid fa-chart-line text-emerald-400"></i> GENERATE SEO
+                </button>
+                <button onclick="copyAll()" class="px-4 py-3 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-400/40 text-emerald-300 font-semibold text-xs sm:text-sm transition active:scale-95 flex items-center gap-2">
+                    <i class="fa-solid fa-copy"></i> COPY ALL
+                </button>
+                <button onclick="resetAll()" class="px-4 py-3 rounded-xl bg-red-950/40 hover:bg-red-900/50 border border-red-500/30 text-red-300 font-semibold text-xs sm:text-sm transition active:scale-95 flex items-center gap-2">
+                    <i class="fa-solid fa-rotate-left"></i> RESET
+                </button>
+            </div>
+        </section>
+
+        <!-- NEW SECTION: REALISTIC VIDEO MOTION CONTROL -->
+        <section class="rounded-3xl bg-forest-900/90 border border-emerald-500/30 p-5 sm:p-7 shadow-2xl space-y-6">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-emerald-500/15 pb-4">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-9 h-9 rounded-xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-400">
+                        <i class="fa-solid fa-sliders"></i>
+                    </div>
+                    <div>
+                        <h2 class="text-base sm:text-lg font-bold text-white tracking-wide">REALISTIC VIDEO MOTION CONTROL</h2>
+                        <p class="text-xs text-emerald-200/70">Atur kunci konsistensi &amp; fisika gerak video sebelum membuat prompt JSON terstruktur.</p>
+                    </div>
+                </div>
+                <span class="self-start sm:self-auto px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 text-[11px] font-bold uppercase tracking-wider">
+                    JSON Studio
+                </span>
+            </div>
+
+            <!-- 8 Interactive Controls (Default ON) -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5" id="motion-controls-grid">
+                <!-- 1. Location Consistency Lock -->
+                <label class="flex items-center justify-between p-3.5 rounded-2xl bg-forest-950/80 border border-emerald-500/20 hover:border-emerald-400/40 cursor-pointer transition">
+                    <div class="pr-2">
+                        <span class="block text-xs font-bold text-white">1. Location Consistency Lock</span>
+                        <span class="block text-[10px] text-emerald-300/60">Kunci rumah, halaman &amp; kebun</span>
+                    </div>
+                    <div class="relative inline-flex items-center shrink-0">
+                        <input type="checkbox" id="mc-location" checked class="sr-only peer">
+                        <div class="w-10 h-5 bg-forest-800 rounded-full peer peer-checked:bg-emerald-500 after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:after:translate-x-5"></div>
+                    </div>
+                </label>
+
+                <!-- 2. Character Consistency Lock -->
+                <label class="flex items-center justify-between p-3.5 rounded-2xl bg-forest-950/80 border border-emerald-500/20 hover:border-emerald-400/40 cursor-pointer transition">
+                    <div class="pr-2">
+                        <span class="block text-xs font-bold text-white">2. Character Consistency Lock</span>
+                        <span class="block text-[10px] text-emerald-300/60">Identitas hewan &amp; subjek tetap</span>
+                    </div>
+                    <div class="relative inline-flex items-center shrink-0">
+                        <input type="checkbox" id="mc-character" checked class="sr-only peer">
+                        <div class="w-10 h-5 bg-forest-800 rounded-full peer peer-checked:bg-emerald-500 after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:after:translate-x-5"></div>
+                    </div>
+                </label>
+
+                <!-- 3. Animal Motion Realism -->
+                <label class="flex items-center justify-between p-3.5 rounded-2xl bg-forest-950/80 border border-emerald-500/20 hover:border-emerald-400/40 cursor-pointer transition">
+                    <div class="pr-2">
+                        <span class="block text-xs font-bold text-white">3. Animal Motion Realism</span>
+                        <span class="block text-[10px] text-emerald-300/60">Gerak ayam, bebek &amp; ayam jago</span>
+                    </div>
+                    <div class="relative inline-flex items-center shrink-0">
+                        <input type="checkbox" id="mc-animal" checked class="sr-only peer">
+                        <div class="w-10 h-5 bg-forest-800 rounded-full peer peer-checked:bg-emerald-500 after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:after:translate-x-5"></div>
+                    </div>
+                </label>
+
+                <!-- 4. Realistic Rain Physics -->
+                <label class="flex items-center justify-between p-3.5 rounded-2xl bg-forest-950/80 border border-emerald-500/20 hover:border-emerald-400/40 cursor-pointer transition">
+                    <div class="pr-2">
+                        <span class="block text-xs font-bold text-white">4. Realistic Rain Physics</span>
+                        <span class="block text-[10px] text-emerald-300/60">Tetesan, percikan &amp; hujan miring</span>
+                    </div>
+                    <div class="relative inline-flex items-center shrink-0">
+                        <input type="checkbox" id="mc-rain" checked class="sr-only peer">
+                        <div class="w-10 h-5 bg-forest-800 rounded-full peer peer-checked:bg-emerald-500 after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:after:translate-x-5"></div>
+                    </div>
+                </label>
+
+                <!-- 5. Vegetation Wind Physics -->
+                <label class="flex items-center justify-between p-3.5 rounded-2xl bg-forest-950/80 border border-emerald-500/20 hover:border-emerald-400/40 cursor-pointer transition">
+                    <div class="pr-2">
+                        <span class="block text-xs font-bold text-white">5. Vegetation Wind Physics</span>
+                        <span class="block text-[10px] text-emerald-300/60">Daun pisang, pepaya &amp; kebun</span>
+                    </div>
+                    <div class="relative inline-flex items-center shrink-0">
+                        <input type="checkbox" id="mc-vegetation" checked class="sr-only peer">
+                        <div class="w-10 h-5 bg-forest-800 rounded-full peer peer-checked:bg-emerald-500 after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:after:translate-x-5"></div>
+                    </div>
+                </label>
+
+                <!-- 6. Water Flow Physics -->
+                <label class="flex items-center justify-between p-3.5 rounded-2xl bg-forest-950/80 border border-emerald-500/20 hover:border-emerald-400/40 cursor-pointer transition">
+                    <div class="pr-2">
+                        <span class="block text-xs font-bold text-white">6. Water Flow Physics</span>
+                        <span class="block text-[10px] text-emerald-300/60">Aliran atap, genangan &amp; riak</span>
+                    </div>
+                    <div class="relative inline-flex items-center shrink-0">
+                        <input type="checkbox" id="mc-water" checked class="sr-only peer">
+                        <div class="w-10 h-5 bg-forest-800 rounded-full peer peer-checked:bg-emerald-500 after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:after:translate-x-5"></div>
+                    </div>
+                </label>
+
+                <!-- 7. Camera Motion Lock -->
+                <label class="flex items-center justify-between p-3.5 rounded-2xl bg-forest-950/80 border border-emerald-500/20 hover:border-emerald-400/40 cursor-pointer transition">
+                    <div class="pr-2">
+                        <span class="block text-xs font-bold text-white">7. Camera Motion Lock</span>
+                        <span class="block text-[10px] text-emerald-300/60">Pergerakan kamera dokumenter</span>
+                    </div>
+                    <div class="relative inline-flex items-center shrink-0">
+                        <input type="checkbox" id="mc-camera" checked class="sr-only peer">
+                        <div class="w-10 h-5 bg-forest-800 rounded-full peer peer-checked:bg-emerald-500 after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:after:translate-x-5"></div>
+                    </div>
+                </label>
+
+                <!-- 8. Frame-to-Frame Consistency -->
+                <label class="flex items-center justify-between p-3.5 rounded-2xl bg-forest-950/80 border border-emerald-500/20 hover:border-emerald-400/40 cursor-pointer transition">
+                    <div class="pr-2">
+                        <span class="block text-xs font-bold text-white">8. Frame-to-Frame Consistency</span>
+                        <span class="block text-[10px] text-emerald-300/60">Tanpa flicker, morphing &amp; glitch</span>
+                    </div>
+                    <div class="relative inline-flex items-center shrink-0">
+                        <input type="checkbox" id="mc-frame" checked class="sr-only peer">
+                        <div class="w-10 h-5 bg-forest-800 rounded-full peer peer-checked:bg-emerald-500 after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:after:translate-x-5"></div>
+                    </div>
+                </label>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="flex flex-wrap gap-3 pt-2">
+                <button onclick="generateRealisticVideoJSON()" class="flex-1 sm:flex-none px-6 py-3 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-forest-950 font-bold text-xs sm:text-sm shadow-lg shadow-emerald-500/20 transition transform active:scale-95 flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-code"></i> GENERATE REALISTIC VIDEO JSON
+                </button>
+                <button onclick="copyRealisticVideoPrompt()" class="flex-1 sm:flex-none px-5 py-3 rounded-xl bg-forest-850 hover:bg-forest-800 border border-emerald-400/40 text-emerald-300 font-semibold text-xs sm:text-sm transition active:scale-95 flex items-center justify-center gap-2">
+                    <i class="fa-regular fa-copy"></i> COPY REALISTIC VIDEO PROMPT
+                </button>
+            </div>
+
+            <!-- Editable JSON Output Panel -->
+            <div class="rounded-2xl bg-forest-950 border border-emerald-500/25 overflow-hidden shadow-inner">
+                <div class="px-4 py-2.5 bg-forest-850/90 border-b border-emerald-500/15 flex items-center justify-between">
+                    <span class="text-xs font-bold tracking-wider text-emerald-400 uppercase flex items-center gap-2">
+                        <i class="fa-solid fa-file-code"></i> EDITABLE REALISTIC VIDEO JSON OUTPUT
+                    </span>
+                    <span class="text-[10px] text-emerald-200/60">Dapat diedit langsung</span>
+                </div>
+                <textarea id="out-realistic-json" rows="14" class="w-full bg-transparent p-4 text-xs sm:text-sm font-mono text-emerald-100 leading-relaxed focus:outline-none focus:ring-1 focus:ring-emerald-500/40 resize-y" placeholder="Klik 'GENERATE REALISTIC VIDEO JSON' untuk membuat prompt JSON lengkap..."></textarea>
+            </div>
+        </section>
+
+        <!-- Output Cards Grid (10 Cards) -->
+        <section class="grid grid-cols-1 lg:grid-cols-2 gap-5" id="output-grid">
+
+            <!-- CARD 1: IMAGE PROMPT -->
+            <div class="rounded-2xl bg-forest-900/90 border border-emerald-500/20 overflow-hidden flex flex-col shadow-xl">
+                <div class="px-5 py-3.5 bg-forest-850/90 border-b border-emerald-500/15 flex items-center justify-between">
+                    <span class="text-xs font-bold tracking-wider text-emerald-400 uppercase flex items-center gap-2">
+                        <i class="fa-solid fa-image"></i> CARD 1: IMAGE PROMPT
+                    </span>
+                    <button onclick="copyCard('out-image')" class="px-3 py-1.5 rounded-lg bg-emerald-500/15 hover:bg-emerald-500 text-emerald-300 hover:text-forest-950 text-xs font-semibold transition flex items-center gap-1.5">
+                        <i class="fa-regular fa-copy"></i> COPY
+                    </button>
+                </div>
+                <textarea id="out-image" readonly rows="7" class="w-full flex-1 bg-transparent p-4 text-sm text-emerald-50/90 leading-relaxed focus:outline-none resize-none" placeholder="Klik GENERATE IMAGE atau GENERATE ALL..."></textarea>
+            </div>
+
+            <!-- CARD 2: IMAGE NEGATIVE PROMPT -->
+            <div class="rounded-2xl bg-forest-900/90 border border-emerald-500/20 overflow-hidden flex flex-col shadow-xl">
+                <div class="px-5 py-3.5 bg-forest-850/90 border-b border-emerald-500/15 flex items-center justify-between">
+                    <span class="text-xs font-bold tracking-wider text-emerald-400 uppercase flex items-center gap-2">
+                        <i class="fa-solid fa-ban"></i> CARD 2: IMAGE NEGATIVE PROMPT
+                    </span>
+                    <button onclick="copyCard('out-negative')" class="px-3 py-1.5 rounded-lg bg-emerald-500/15 hover:bg-emerald-500 text-emerald-300 hover:text-forest-950 text-xs font-semibold transition flex items-center gap-1.5">
+                        <i class="fa-regular fa-copy"></i> COPY
+                    </button>
+                </div>
+                <textarea id="out-negative" readonly rows="7" class="w-full flex-1 bg-transparent p-4 text-sm text-emerald-50/90 leading-relaxed focus:outline-none resize-none" placeholder="Negative prompt akan muncul di sini..."></textarea>
+            </div>
+
+            <!-- CARD 3: VIDEO PROMPT -->
+            <div class="rounded-2xl bg-forest-900/90 border border-emerald-500/20 overflow-hidden flex flex-col shadow-xl lg:col-span-2">
+                <div class="px-5 py-3.5 bg-forest-850/90 border-b border-emerald-500/15 flex items-center justify-between">
+                    <span class="text-xs font-bold tracking-wider text-emerald-400 uppercase flex items-center gap-2">
+                        <i class="fa-solid fa-film"></i> CARD 3: VIDEO PROMPT
+                    </span>
+                    <button onclick="copyCard('out-video')" class="px-3 py-1.5 rounded-lg bg-emerald-500/15 hover:bg-emerald-500 text-emerald-300 hover:text-forest-950 text-xs font-semibold transition flex items-center gap-1.5">
+                        <i class="fa-regular fa-copy"></i> COPY
+                    </button>
+                </div>
+                <textarea id="out-video" readonly rows="9" class="w-full flex-1 bg-transparent p-4 text-sm text-emerald-50/90 leading-relaxed focus:outline-none resize-none" placeholder="Klik GENERATE VIDEO atau GENERATE ALL..."></textarea>
+            </div>
+
+            <!-- CARD 4: STORYBOARD -->
+            <div class="rounded-2xl bg-forest-900/90 border border-emerald-500/20 overflow-hidden flex flex-col shadow-xl lg:col-span-2">
+                <div class="px-5 py-3.5 bg-forest-850/90 border-b border-emerald-500/15 flex items-center justify-between">
+                    <span class="text-xs font-bold tracking-wider text-emerald-400 uppercase flex items-center gap-2">
+                        <i class="fa-solid fa-table-columns"></i> CARD 4: STORYBOARD
+                    </span>
+                    <button onclick="copyCard('out-storyboard')" class="px-3 py-1.5 rounded-lg bg-emerald-500/15 hover:bg-emerald-500 text-emerald-300 hover:text-forest-950 text-xs font-semibold transition flex items-center gap-1.5">
+                        <i class="fa-regular fa-copy"></i> COPY
+                    </button>
+                </div>
+                <textarea id="out-storyboard" readonly rows="8" class="w-full flex-1 bg-transparent p-4 text-sm text-emerald-50/90 leading-relaxed focus:outline-none resize-none" placeholder="Storyboard otomatis berdasarkan durasi video akan muncul di sini..."></textarea>
+            </div>
+
+            <!-- CARD 5: 3-SECOND HOOK -->
+            <div class="rounded-2xl bg-forest-900/90 border border-emerald-500/20 overflow-hidden flex flex-col shadow-xl">
+                <div class="px-5 py-3.5 bg-forest-850/90 border-b border-emerald-500/15 flex items-center justify-between">
+                    <span class="text-xs font-bold tracking-wider text-emerald-400 uppercase flex items-center gap-2">
+                        <i class="fa-solid fa-bolt"></i> CARD 5: 3-SECOND HOOK (EN & DE)
+                    </span>
+                    <button onclick="copyCard('out-hook')" class="px-3 py-1.5 rounded-lg bg-emerald-500/15 hover:bg-emerald-500 text-emerald-300 hover:text-forest-950 text-xs font-semibold transition flex items-center gap-1.5">
+                        <i class="fa-regular fa-copy"></i> COPY
+                    </button>
+                </div>
+                <textarea id="out-hook" readonly rows="7" class="w-full flex-1 bg-transparent p-4 text-sm text-emerald-50/90 leading-relaxed focus:outline-none resize-none" placeholder="Pilihan hook Bahasa Inggris & Jerman..."></textarea>
+            </div>
+
+            <!-- CARD 6: ASMR SOUND PROMPT -->
+            <div class="rounded-2xl bg-forest-900/90 border border-emerald-500/20 overflow-hidden flex flex-col shadow-xl">
+                <div class="px-5 py-3.5 bg-forest-850/90 border-b border-emerald-500/15 flex items-center justify-between">
+                    <span class="text-xs font-bold tracking-wider text-emerald-400 uppercase flex items-center gap-2">
+                        <i class="fa-solid fa-headphones"></i> CARD 6: ASMR SOUND PROMPT
+                    </span>
+                    <button onclick="copyCard('out-asmr')" class="px-3 py-1.5 rounded-lg bg-emerald-500/15 hover:bg-emerald-500 text-emerald-300 hover:text-forest-950 text-xs font-semibold transition flex items-center gap-1.5">
+                        <i class="fa-regular fa-copy"></i> COPY
+                    </button>
+                </div>
+                <textarea id="out-asmr" readonly rows="7" class="w-full flex-1 bg-transparent p-4 text-sm text-emerald-50/90 leading-relaxed focus:outline-none resize-none" placeholder="Arahan audio ASMR alami..."></textarea>
+            </div>
+
+            <!-- CARD 7: SEO TITLE -->
+            <div class="rounded-2xl bg-forest-900/90 border border-emerald-500/20 overflow-hidden flex flex-col shadow-xl">
+                <div class="px-5 py-3.5 bg-forest-850/90 border-b border-emerald-500/15 flex items-center justify-between">
+                    <span class="text-xs font-bold tracking-wider text-emerald-400 uppercase flex items-center gap-2">
+                        <i class="fa-solid fa-heading"></i> CARD 7: SEO TITLE (5 ENGLISH TITLES)
+                    </span>
+                    <button onclick="copyCard('out-titles')" class="px-3 py-1.5 rounded-lg bg-emerald-500/15 hover:bg-emerald-500 text-emerald-300 hover:text-forest-950 text-xs font-semibold transition flex items-center gap-1.5">
+                        <i class="fa-regular fa-copy"></i> COPY
+                    </button>
+                </div>
+                <textarea id="out-titles" readonly rows="7" class="w-full flex-1 bg-transparent p-4 text-sm text-emerald-50/90 leading-relaxed focus:outline-none resize-none" placeholder="5 judul video SEO bahasa Inggris..."></textarea>
+            </div>
+
+            <!-- CARD 8: DESCRIPTION -->
+            <div class="rounded-2xl bg-forest-900/90 border border-emerald-500/20 overflow-hidden flex flex-col shadow-xl">
+                <div class="px-5 py-3.5 bg-forest-850/90 border-b border-emerald-500/15 flex items-center justify-between">
+                    <span class="text-xs font-bold tracking-wider text-emerald-400 uppercase flex items-center gap-2">
+                        <i class="fa-solid fa-align-left"></i> CARD 8: DESCRIPTION
+                    </span>
+                    <button onclick="copyCard('out-desc')" class="px-3 py-1.5 rounded-lg bg-emerald-500/15 hover:bg-emerald-500 text-emerald-300 hover:text-forest-950 text-xs font-semibold transition flex items-center gap-1.5">
+                        <i class="fa-regular fa-copy"></i> COPY
+                    </button>
+                </div>
+                <textarea id="out-desc" readonly rows="7" class="w-full flex-1 bg-transparent p-4 text-sm text-emerald-50/90 leading-relaxed focus:outline-none resize-none" placeholder="Deskripsi video SEO bahasa Inggris..."></textarea>
+            </div>
+
+            <!-- CARD 9: HASHTAGS -->
+            <div class="rounded-2xl bg-forest-900/90 border border-emerald-500/20 overflow-hidden flex flex-col shadow-xl">
+                <div class="px-5 py-3.5 bg-forest-850/90 border-b border-emerald-500/15 flex items-center justify-between">
+                    <span class="text-xs font-bold tracking-wider text-emerald-400 uppercase flex items-center gap-2">
+                        <i class="fa-solid fa-hashtag"></i> CARD 9: HASHTAGS (15 ENGLISH)
+                    </span>
+                    <button onclick="copyCard('out-hashtags')" class="px-3 py-1.5 rounded-lg bg-emerald-500/15 hover:bg-emerald-500 text-emerald-300 hover:text-forest-950 text-xs font-semibold transition flex items-center gap-1.5">
+                        <i class="fa-regular fa-copy"></i> COPY
+                    </button>
+                </div>
+                <textarea id="out-hashtags" readonly rows="5" class="w-full flex-1 bg-transparent p-4 text-sm text-emerald-50/90 leading-relaxed focus:outline-none resize-none" placeholder="15 hashtag relevan bahasa Inggris..."></textarea>
+            </div>
+
+            <!-- CARD 10: PINNED COMMENT -->
+            <div class="rounded-2xl bg-forest-900/90 border border-emerald-500/20 overflow-hidden flex flex-col shadow-xl">
+                <div class="px-5 py-3.5 bg-forest-850/90 border-b border-emerald-500/15 flex items-center justify-between">
+                    <span class="text-xs font-bold tracking-wider text-emerald-400 uppercase flex items-center gap-2">
+                        <i class="fa-solid fa-thumbtack"></i> CARD 10: PINNED COMMENT (3 IDEAS)
+                    </span>
+                    <button onclick="copyCard('out-comment')" class="px-3 py-1.5 rounded-lg bg-emerald-500/15 hover:bg-emerald-500 text-emerald-300 hover:text-forest-950 text-xs font-semibold transition flex items-center gap-1.5">
+                        <i class="fa-regular fa-copy"></i> COPY
+                    </button>
+                </div>
+                <textarea id="out-comment" readonly rows="5" class="w-full flex-1 bg-transparent p-4 text-sm text-emerald-50/90 leading-relaxed focus:outline-none resize-none" placeholder="3 ide komentar sematan..."></textarea>
+            </div>
+
+        </section>
+    </main>
+
+    <!-- Footer Branding -->
+    <footer class="mt-12 border-t border-emerald-500/15 bg-forest-950/90">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 text-center space-y-1.5">
+            <p class="text-sm font-extrabold tracking-widest text-white uppercase">RAINY VILLAGE <span class="text-emerald-400">GENERATOR AI</span></p>
+            <p class="text-xs font-medium text-emerald-300/90">Aplikasi by Trianavlog</p>
+            <p class="text-xs text-emerald-200/50">Created for Global AI Content Creators.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Helper to read all user selections
+        function getConfig() {
+            const asmrChecks = Array.from(document.querySelectorAll('#asmr-options input:checked')).map(el => el.value);
+            return {
+                weather: document.getElementById('weather').value,
+                location: document.getElementById('location').value,
+                animals: document.getElementById('animals').value,
+                activity: document.getElementById('activity').value,
+                ratio: document.getElementById('ratio').value,
+                quality: document.getElementById('quality').value,
+                duration: document.getElementById('duration').value,
+                camera: document.getElementById('camera').value,
+                asmr: asmrChecks.length > 0 ? asmrChecks : ['Heavy rainfall', 'Water dripping from leaves']
+            };
+        }
+
+        // Toast Feedback
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            const msg = document.getElementById('toast-msg');
+            msg.textContent = message;
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            toast.classList.add('translate-y-0', 'opacity-100');
+            setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0');
+                toast.classList.remove('translate-y-0', 'opacity-100');
+            }, 2400);
+        }
+
+        // Copy helper using execCommand for iframe compatibility
+        function copyText(text, successMsg) {
+            if (!text || text.trim() === '') {
+                showToast('Belum ada teks untuk disalin!');
+                return;
+            }
+            const temp = document.createElement('textarea');
+            temp.value = text;
+            document.body.appendChild(temp);
+            temp.select();
+            document.execCommand('copy');
+            document.body.removeChild(temp);
+            showToast(successMsg || 'Berhasil disalin ke clipboard!');
+        }
+
+        function copyCard(elementId) {
+            const el = document.getElementById(elementId);
+            copyText(el.value, 'Card berhasil disalin!');
+        }
+
+        // 1. IMAGE PROMPT & 2. NEGATIVE PROMPT
+        function generateImage() {
+            const c = getConfig();
+            const ratioShort = c.ratio.split(' ')[0];
+            const useLock = document.getElementById('consistency-lock').checked;
+
+            const lockImageAddition = useLock
+                ? `\n\n[GLOBAL CONSISTENCY LOCK — TRIANAVLOG]: One permanent traditional Indonesian rural wooden and brick house with dark weathered roof tiles. Front yard features muddy natural pathways, banana trees, papaya trees, chickens, and ducks. Backyard features tomato garden, red chili garden, water spinach garden, carrot garden, banana trees, and papaya trees surrounded by lush green tropical vegetation. Maintain exact house design, garden layout, muddy pathways, and water channels across all scenes.`
+                : '';
+
+            const imagePrompt = `Ultra photorealistic countryside environment set in a ${c.location} during ${c.weather}. Primary scene: ${c.activity} featuring realistic ${c.animals} with natural animal movements and authentic wet feathers or fur textures. Extremely realistic rain droplets falling through volumetric rain and mist, drenched wet green plantation leaves, muddy village roads filled with natural water reflections and splashing puddles. Traditional wooden houses with water pouring from rooftops, lush green plantations surrounding the landscape. Shot with ${c.camera}, cinematic atmospheric lighting, overcast stormy sky, highly detailed environmental textures, realistic depth of field, professional nature documentary photography. Captured in ${c.quality}, aspect ratio ${ratioShort}. Pure real-life photographic realism, never cartoon, illustration, CGI, or painting.${lockImageAddition}`;
+
+            const negativePrompt = useLock
+                ? `Static animals, frozen motion, unnatural animal walking, sliding feet, floating objects, duplicated chickens, duplicated ducks, deformed animal anatomy, extra legs, changing house design, changing garden layout, flickering vegetation, morphing objects, teleporting objects, fake rain animation, unrealistic water physics, looping mechanical movements, artificial CGI appearance, cartoon style, anime, illustration, plastic textures, blurry frames, low resolution, oversaturated colors, text, logo, watermark.`
+                : `cartoon, anime, illustration, artificial CGI, plastic textures, unrealistic animals, distorted anatomy, extra legs, blurry image, low resolution, oversaturated colors, fake rain, text, logo, watermark.`;
+
+            document.getElementById('out-image').value = imagePrompt;
+            document.getElementById('out-negative').value = negativePrompt;
+            showToast('Image Prompt berhasil dibuat!');
+        }
+
+        // 3. VIDEO PROMPT & 6. ASMR SOUND PROMPT
+        function generateVideo() {
+            const c = getConfig();
+            const ratioShort = c.ratio.split(' ')[0];
+            const asmrList = c.asmr.join(', ');
+            const useLock = document.getElementById('consistency-lock').checked;
+
+            const lockVideoBlock = useLock ? `
+
+[REALISTIC MOTION & CONSISTENCY LOCK — TRIANAVLOG]:
+• GLOBAL CONSISTENCY: Permanent traditional Indonesian rural wooden & brick house with dark weathered roof tiles. Front yard (muddy natural pathway, banana & papaya trees, chickens, ducks). Backyard (tomato, red chili, water spinach, and carrot gardens, banana & papaya trees). Never change house design, garden layout, trees, muddy pathways, or lighting.
+• RAIN & WATER PHYSICS: Extremely heavy wind-driven diagonal rainfall with thousands of individual raindrops, realistic ground splashes, water streaming off dark roof tiles, puddles forming/expanding with ripples, and water dripping from banana, tomato, and chili leaves. Strong but natural tropical wind sways vegetation.
+• ANIMAL MOTION LOCK: Chickens walk with alternating legs, head-bobbing, pecking wet ground, shaking wet feathers, flapping wings, and seeking shelter under the house. Ducks waddle realistically with webbed feet, paddle in puddles creating ripples, quack, shake water, and preen. Roosters walk, peck, flap wings, and crow naturally. No sliding, floating, duplication, disappearing, or deformed anatomy.
+• VEGETATION MOTION LOCK: Banana & papaya leaves sway in wind with fruit staying attached; tomato & chili plants hold fruit firmly while droplets drip; water spinach rows channel rainwater; carrot garden soil darkens from rain.
+• CAMERA & TEMPORAL CONSISTENCY: 24fps professional nature documentary continuity. No sudden camera teleportation, no random shaking, no unnatural zooming, no flickering, no morphing, and continuous real-world physics frame-to-frame.` : '';
+
+            const videoPrompt = `STYLE: Ultra realistic cinematic nature documentary, photorealistic ${c.quality}, immersive rainy countryside atmosphere.
+FORMAT: Aspect Ratio ${ratioShort} | Duration: ${c.duration} | Frame Rate: 24fps | Camera: ${c.camera}.
+
+OPENING HOOK:
+Begin immediately with intense ${c.weather.toLowerCase()} sweeping across a peaceful ${c.location}. Heavy raindrops hit rooftops and muddy puddles with dramatic atmospheric mist.
+
+DETAILED SCENE DESCRIPTION:
+${c.activity} Set inside an authentic ${c.location} surrounded by lush green plantations, wet tropical foliage, and traditional wooden houses. ${c.animals} appear naturally in their environment with anatomically accurate bodies and believable wet-weather behavior.
+
+CAMERA MOVEMENT:
+Smooth, steady ${c.camera} with natural documentary pacing and shallow depth of field.
+
+WEATHER MOVEMENT:
+Continuous ${c.weather.toLowerCase()}, dense diagonal rain streaks, volumetric mist drifting through the background trees, and water cascading off rooftops.
+
+ANIMAL MOVEMENT:
+Natural, unhurried movements of ${c.animals} navigating wet ground and puddles. Strict consistency: no morphing, no unnatural teleporting, no extra limbs.
+
+ENVIRONMENTAL MOVEMENT:
+Leaves swaying and bending under heavy droplets, ripples expanding across rainwater puddles, and muddy streams flowing through small irrigation channels.
+
+NATURAL LIGHTING:
+Soft diffused overcast daylight, cool emerald and earthy tones, glistening wet highlights on wood, mud, and foliage.
+
+SOUND DESIGN:
+${asmrList}. Pure natural ASMR stereo ambience.
+
+REALISTIC ATMOSPHERE:
+Deeply calming, authentic rural rainstorm feel suitable for relaxation and international nature documentary viewers.
+
+ENDING SCENE:
+A serene slow pull-back showing the entire ${c.location} embraced by steady ${c.weather.toLowerCase()} and misty green hills. Maintain exact consistency of location, weather, color grading, houses, plantations, and animal characters throughout.${lockVideoBlock}`;
+
+            const asmrPrompt = `Selected Natural Sounds:
+- ${c.asmr.join('\n- ')}
+
+Audio Direction:
+Pure natural ASMR sound, immersive stereo ambience, realistic environmental audio, no background music, no narration, no artificial sound effects.`;
+
+            document.getElementById('out-video').value = videoPrompt;
+            document.getElementById('out-asmr').value = asmrPrompt;
+            showToast('Video & ASMR Prompt berhasil dibuat!');
+        }
+
+        // 4. STORYBOARD GENERATOR
+        function generateStoryboard() {
+            const c = getConfig();
+            let scenes = [];
+
+            if (c.duration === '10 seconds') {
+                scenes = [
+                    `SCENE 1 (0–5 seconds):\n${c.camera} opening over a ${c.location} during ${c.weather}. Raindrops splash heavily on rooftops and wet green leaves.`,
+                    `SCENE 2 (5–10 seconds):\nClose focus on ${c.animals}: ${c.activity} Ripples form naturally in muddy puddles before fading gently into the rain.`
+                ];
+            } else if (c.duration === '15 seconds') {
+                scenes = [
+                    `SCENE 1 (0–5 seconds):\nDramatic opening of a peaceful ${c.location} suddenly engulfed in ${c.weather}. Volumetric mist rises from the wet plantation.`,
+                    `SCENE 2 (5–10 seconds):\nMid-shot capturing ${c.animals}. ${c.activity} Natural splashes and realistic wet textures stand out in ${c.quality}.`,
+                    `SCENE 3 (10–15 seconds):\nSlow atmospheric pullback showing rain pouring from traditional wooden roofs into flowing irrigation channels.`
+                ];
+            } else if (c.duration === '30 seconds') {
+                scenes = [
+                    `SCENE 1 (0–10 seconds):\nOpening aerial/wide shot of a peaceful ${c.location} surrounded by lush green plantations. ${c.weather} suddenly fills the landscape. Water pours from the rooftops. A dramatic cinematic opening.`,
+                    `SCENE 2 (10–20 seconds):\nClose-up (${c.camera}) of ${c.animals} in their natural environment. ${c.activity} Rainwater splashes naturally around them with realistic movement.`,
+                    `SCENE 3 (20–30 seconds):\nWide cinematic shot of wet green foliage, muddy roads, and traditional wooden houses during intense rainfall. Small streams of rainwater flow through the plantation as the camera slowly moves forward.`
+                ];
+            } else if (c.duration === '60 seconds') {
+                scenes = [
+                    `SCENE 1 (0–15 seconds):\nEstablishing ${c.camera} of the ${c.location} wrapped in ${c.weather} and low drifting fog.`,
+                    `SCENE 2 (15–30 seconds):\nIntimate view of rain falling heavily on green plantation leaves and dripping from traditional wooden eaves.`,
+                    `SCENE 3 (30–45 seconds):\nNatural documentary moment featuring ${c.animals}: ${c.activity} Authentic splashes and calm animal behavior.`,
+                    `SCENE 4 (45–60 seconds):\nSteady panoramic closing shot of swollen irrigation streams and muddy village paths under continuous rain.`
+                ];
+            } else {
+                // 5 minutes, 10 minutes, 30 minutes (Long-form ASMR Loopable Structure)
+                const mins = parseInt(c.duration, 10);
+                const seg = Math.round((mins / 5) * 10) / 10;
+                scenes = [
+                    `SCENE 1 (0–${seg} min) — Establishing Atmosphere:\nSlow ${c.camera} revealing the entire ${c.location} under steady ${c.weather}. Mist drifts softly between trees and traditional roofs.`,
+                    `SCENE 2 (${seg}–${seg*2} min) — Rooftop & Foliage Rain:\nLong meditative shot of rainwater pouring from wooden rooftops onto green plantation leaves for deep ASMR relaxation.`,
+                    `SCENE 3 (${seg*2}–${seg*3} min) — Rural Animal Life:\nGentle observation of ${c.animals}. ${c.activity} Consistent, realistic movement with zero abrupt cuts.`,
+                    `SCENE 4 (${seg*3}–${seg*4} min) — Flowing Water & Muddy Paths:\nClose view of muddy village roads and small irrigation channels overflowing smoothly with rainwater ripples.`,
+                    `SCENE 5 (${seg*4}–${mins} min) — Peaceful Endless Ambience:\nStatic serene wide frame of the ${c.location} fading into calm, continuous ${c.weather.toLowerCase()} for sleep, study, and relaxation.`
+                ];
+            }
+
+            const header = `STORYBOARD — ${c.location.toUpperCase()} (${c.duration} | ${c.ratio.split(' ')[0]})\nWeather: ${c.weather} | Camera: ${c.camera}\n--------------------------------------------------\n\n`;
+            document.getElementById('out-storyboard').value = header + scenes.join('\n\n');
+            showToast('Storyboard otomatis berhasil dibuat!');
+        }
+
+        // 5. HOOK GENERATOR (English & German)
+        function generateHooks() {
+            const enHooks = [
+                `1. "You Won't Believe How Heavy This Rain Gets!"`,
+                `2. "Imagine Living in This Beautiful Rainy Village..."`,
+                `3. "Listen to the Sound of Nature During a Tropical Storm!"`,
+                `4. "A Peaceful Village Hidden Under Heavy Rain."`,
+                `5. "This Rainy Countryside Feels Like Another World."`
+            ];
+            const deHooks = [
+                `1. "So klingt ein Regentag auf dem Land!"`,
+                `2. "Ein Dorf im Zauber des starken Regens!"`,
+                `3. "Hör dir diesen beruhigenden Regen an!"`
+            ];
+            document.getElementById('out-hook').value =
+                `ENGLISH HOOKS (3 SECONDS):\n${enHooks.join('\n')}\n\nGERMAN HOOKS (DEUTSCH):\n${deHooks.join('\n')}`;
+        }
+
+        // 7, 8, 9, 10: SEO GENERATOR
+        function generateSEO() {
+            const c = getConfig();
+            const loc = c.location;
+            const wea = c.weather;
+            const ani = c.animals;
+
+            const titles = [
+                `1. ${wea} in a Peaceful ${loc} | Relaxing Countryside Rain Sounds (${c.quality})`,
+                `2. Cozy Rainy Village Life: ${ani} in ${wea} | Pure Nature ASMR Ambience`,
+                `3. Heavy Tropical Rain on Traditional Roofs & Green Plantations | ${c.duration} Relaxation`,
+                `4. Authentic Rural Ambience: ${loc} During a ${wea} | No Music, Just Rain`,
+                `5. Escape to a Rainy Countryside Village with ${ani} | Calming Rain Sounds for Sleep & Study`
+            ];
+
+            const description = `Step into a peaceful ${loc} during ${wea.toLowerCase()} and experience the calming beauty of authentic rural life. Watch as ${c.activity.toLowerCase()} Surrounded by lush green plantations, muddy village roads, and traditional wooden houses, this ${c.quality} ambience brings pure nature relaxation straight to your screen.\n\nNo background music, no narration—just realistic stereo nature sounds including ${c.asmr.slice(0,4).join(', ').toLowerCase()}. Perfect for relaxing, sleeping, studying, reading, or unwinding after a long day.\n\nIf you love rainy village ambience, farm life, and soothing rain sounds, don't forget to subscribe and share where you're watching from!`;
+
+            const hashtags = [
+                '#RainyVillage', '#HeavyRainSounds', '#CountrysideAmbience', '#NatureASMR',
+                '#RelaxingRain', '#FarmLife', '#VillageLife', '#TropicalRain',
+                '#RainOnRoof', '#RuralAmbience', '#SleepSounds', '#StudyAmbience',
+                '#NatureLovers', '#4KRelaxation', '#PeacefulVillage'
+            ].join(' ');
+
+            const comments = [
+                `1. Where in the world are you watching this rainy village from? Let me know in the comments! 🌧️`,
+                `2. Would you love to spend a quiet rainy afternoon in this peaceful countryside? Yes or No? ☕🌿`,
+                `3. Rate this relaxing rain sound from 1 to 10 for sleep and focus! 💤`
+            ];
+
+            document.getElementById('out-titles').value = titles.join('\n');
+            document.getElementById('out-desc').value = description;
+            document.getElementById('out-hashtags').value = hashtags;
+            document.getElementById('out-comment').value = comments.join('\n\n');
+            showToast('Konten SEO Global berhasil dibuat!');
+        }
+
+        // Generate All
+        function generateAll() {
+            generateImage();
+            generateVideo();
+            generateStoryboard();
+            generateHooks();
+            generateSEO();
+            showToast('Semua 10 Card berhasil dibuat!');
+        }
+
+        // Copy All
+        function copyAll() {
+            const sections = [
+                ['IMAGE PROMPT', 'out-image'],
+                ['IMAGE NEGATIVE PROMPT', 'out-negative'],
+                ['VIDEO PROMPT', 'out-video'],
+                ['STORYBOARD', 'out-storyboard'],
+                ['3-SECOND HOOK', 'out-hook'],
+                ['ASMR SOUND PROMPT', 'out-asmr'],
+                ['SEO TITLE', 'out-titles'],
+                ['DESCRIPTION', 'out-desc'],
+                ['HASHTAGS', 'out-hashtags'],
+                ['PINNED COMMENT', 'out-comment']
+            ];
+            const combined = sections
+                .map(([title, id]) => `=== ${title} ===\n${document.getElementById(id).value.trim()}`)
+                .join('\n\n');
+            copyText(combined, 'Semua 10 Card berhasil disalin!');
+        }
+
+        // Reset All
+        function resetAll() {
+            document.getElementById('weather').value = 'Extremely Heavy Rain';
+            document.getElementById('location').value = 'Traditional Indonesian Village';
+            document.getElementById('animals').value = 'Mixed Farm Animals';
+            document.getElementById('activity').value = 'Ducks swimming in rainwater puddles.';
+            document.getElementById('ratio').value = '9:16 Vertical (TikTok, Facebook Reels, YouTube Shorts)';
+            document.getElementById('quality').value = '4K Ultra HD';
+            document.getElementById('duration').value = '30 seconds';
+            document.getElementById('camera').value = 'Cinematic Wide Shot';
+            const ids = ['out-image','out-negative','out-video','out-storyboard','out-hook','out-asmr','out-titles','out-desc','out-hashtags','out-comment'];
+            ids.forEach(id => document.getElementById(id).value = '');
+            // Reset Motion Control toggles to ON
+            ['mc-location','mc-character','mc-animal','mc-rain','mc-vegetation','mc-water','mc-camera','mc-frame'].forEach(id => {
+                const el = document.getElementById(id);
+                if (el) el.checked = true;
+            });
+            const jsonEl = document.getElementById('out-realistic-json');
+            if (jsonEl) jsonEl.value = '';
+            showToast('Semua pengaturan dan hasil telah direset.');
+        }
+
+        // REALISTIC VIDEO MOTION CONTROL — JSON Generator
+        function generateRealisticVideoJSON() {
+            const c = getConfig();
+            const ratioShort = c.ratio.split(' ')[0];
+
+            const mcLocation = document.getElementById('mc-location').checked;
+            const mcCharacter = document.getElementById('mc-character').checked;
+            const mcAnimal = document.getElementById('mc-animal').checked;
+            const mcRain = document.getElementById('mc-rain').checked;
+            const mcVegetation = document.getElementById('mc-vegetation').checked;
+            const mcWater = document.getElementById('mc-water').checked;
+            const mcCamera = document.getElementById('mc-camera').checked;
+            const mcFrame = document.getElementById('mc-frame').checked;
+
+            const payload = {
+                feature_name: "REALISTIC VIDEO MOTION CONTROL",
+                brand: "TRIANAVLOG",
+                environment: {
+                    location: c.location,
+                    weather: c.weather,
+                    activity: c.activity,
+                    animals_selected: c.animals
+                },
+                motion_control_settings: {
+                    location_consistency_lock: mcLocation,
+                    character_consistency_lock: mcCharacter,
+                    animal_motion_realism: mcAnimal,
+                    realistic_rain_physics: mcRain,
+                    vegetation_wind_physics: mcVegetation,
+                    water_flow_physics: mcWater,
+                    camera_motion_lock: mcCamera,
+                    frame_to_frame_consistency: mcFrame
+                },
+                video_settings: {
+                    resolution: c.quality,
+                    aspect_ratio: ratioShort,
+                    duration: c.duration,
+                    camera_style: c.camera,
+                    frame_rate: "24fps",
+                    visual_style: "Ultra photorealistic cinematic documentary"
+                },
+                audio_direction: {
+                    selected_sounds: c.asmr,
+                    background_music: false,
+                    narration: false,
+                    style: "Pure natural ASMR stereo ambience"
+                },
+                active_physics_and_locks: {}
+            };
+
+            if (mcLocation) {
+                payload.active_physics_and_locks.location_consistency_lock = {
+                    description: `One permanent ${c.location} house surrounded by muddy pathways, lush tropical plantations, and consistent garden layouts.`,
+                    rules: [
+                        "Never change the house design between scenes.",
+                        "Never randomly move trees, gardens, or buildings.",
+                        "Maintain consistent muddy pathways and water channels."
+                    ]
+                };
+            }
+
+            if (mcCharacter) {
+                payload.active_physics_and_locks.character_consistency_lock = {
+                    subject: c.animals,
+                    rules: [
+                        "Maintain identical appearance, feather/fur colors, and body proportions throughout.",
+                        "No duplicated or disappearing subjects between frames."
+                    ]
+                };
+            }
+
+            if (mcAnimal) {
+                payload.active_physics_and_locks.animal_motion_realism = {
+                    animals: c.animals,
+                    behavior: [
+                        "Walk naturally with balanced leg movements and realistic ground contact.",
+                        "Head movement, blinking, shaking water from wet feathers/fur.",
+                        "Seek shelter under wooden eaves during extreme rainfall."
+                    ],
+                    restrictions: "No sliding feet, no floating, no extra legs or distorted anatomy."
+                };
+            }
+
+            if (mcRain) {
+                payload.active_physics_and_locks.realistic_rain_physics = {
+                    intensity: c.weather,
+                    direction: "Natural slightly wind-driven diagonal rainfall",
+                    details: [
+                        "Thousands of individual raindrops falling continuously.",
+                        "Realistic splashes when hitting ground, roofs, and leaves.",
+                        "Water droplets accumulating on foliage surfaces."
+                    ]
+                };
+            }
+
+            if (mcVegetation) {
+                payload.active_physics_and_locks.vegetation_wind_physics = {
+                    details: [
+                        "Large tropical leaves sway naturally in strong but believable wind.",
+                        "Water runs along leaf surfaces and drips from tips.",
+                        "Fruits and crops remain firmly attached to stems."
+                    ]
+                };
+            }
+
+            if (mcWater) {
+                payload.active_physics_and_locks.water_flow_physics = {
+                    details: [
+                        "Water streams naturally from roof edges.",
+                        "Rainwater flows downhill through muddy pathways and irrigation channels.",
+                        "Puddles expand continuously with realistic ripples and reflections."
+                    ]
+                };
+            }
+
+            if (mcCamera) {
+                payload.active_physics_and_locks.camera_motion_lock = {
+                    style: c.camera,
+                    rules: [
+                        "Smooth, continuous documentary movement.",
+                        "No sudden camera teleportation, random shaking, or unnatural zooming.",
+                        "Preserve spatial relationships and realistic perspective."
+                    ]
+                };
+            }
+
+            if (mcFrame) {
+                payload.active_physics_and_locks.frame_to_frame_consistency = {
+                    continuous_physics: true,
+                    natural_motion_blur: true,
+                    no_flickering: true,
+                    no_morphing: true,
+                    no_unwanted_scene_changes: true
+                };
+            }
+
+            payload.negative_prompt = [
+                "Static animals",
+                "Frozen motion",
+                "Sliding feet",
+                "Floating objects",
+                "Deformed animal anatomy",
+                "Changing house design",
+                "Flickering vegetation",
+                "Morphing objects",
+                "Fake rain animation",
+                "Artificial CGI appearance",
+                "Cartoon style",
+                "Blurry frames",
+                "Low resolution"
+            ];
+
+            payload.branding = "Aplikasi by Trianavlog";
+
+            document.getElementById('out-realistic-json').value = JSON.stringify(payload, null, 2);
+            showToast('Realistic Video JSON berhasil dibuat!');
+        }
+
+        function copyRealisticVideoPrompt() {
+            const el = document.getElementById('out-realistic-json');
+            copyText(el.value, 'Realistic Video JSON berhasil disalin!');
+        }
+
+        // Auto-generate initial prompt on load for immediate preview
+        window.addEventListener('DOMContentLoaded', () => {
+            generateAll();
+            generateRealisticVideoJSON();
+        });
+    </script>
+</body>
+</html>
